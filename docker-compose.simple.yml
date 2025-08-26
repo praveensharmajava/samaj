@@ -1,0 +1,60 @@
+services:
+  humhub:
+    image: mriedmann/humhub:latest
+    container_name: humhub_app
+    ports:
+      - "8080:80"
+    volumes:
+      - humhub_data:/var/www/localhost/htdocs/uploads
+      - humhub_config:/var/www/localhost/htdocs/protected/config
+    environment:
+      - HUMHUB_DB_HOST=db
+      - HUMHUB_DB_NAME=humhub
+      - HUMHUB_DB_USER=humhub
+      - HUMHUB_DB_PASSWORD=humhub_secure_2024
+    depends_on:
+      - db
+    restart: unless-stopped
+    networks:
+      - humhub_network
+
+  db:
+    image: mysql:8.0
+    container_name: humhub_mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=humhub_root_2024
+      - MYSQL_DATABASE=humhub
+      - MYSQL_USER=humhub
+      - MYSQL_PASSWORD=humhub_secure_2024
+      - MYSQL_CHARACTER_SET_SERVER=utf8mb4
+      - MYSQL_COLLATION_SERVER=utf8mb4_unicode_ci
+    volumes:
+      - mysql_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    restart: unless-stopped
+    networks:
+      - humhub_network
+    command: --default-authentication-plugin=mysql_native_password
+
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: humhub_mailhog
+    ports:
+      - "1025:1025"  # SMTP port
+      - "8025:8025"  # Web UI port
+    restart: unless-stopped
+    networks:
+      - humhub_network
+
+volumes:
+  mysql_data:
+    driver: local
+  humhub_data:
+    driver: local
+  humhub_config:
+    driver: local
+
+networks:
+  humhub_network:
+    driver: bridge

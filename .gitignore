@@ -1,0 +1,68 @@
+# HumHub Professional Networking Platform - Git Ignore
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# Docker volumes and data
+humhub_config/
+humhub_uploads/
+humhub_modules/
+humhub_themes/
+
+# Logs
+nginx/logs/
+*.log
+
+# SSL certificates (for security)
+nginx/ssl/
+*.pem
+*.key
+*.crt
+
+# Database dumps
+*.sql
+backup_*.sql
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node modules (if any)
+node_modules/
+npm-debug.log*
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Docker specific
+.dockerignore
+
+# HumHub repository (cloned separately)
+humhub/
+
+# HumHub specific ignores (if needed later)
+# humhub/protected/runtime/
+# humhub/assets/
+# humhub/uploads/
+# humhub/protected/config/dynamic.php
+# humhub/protected/config/common.php
+
+# Backup files
+*.bak
+*.backup
